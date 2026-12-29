@@ -1,34 +1,51 @@
-import type { CaseStudy } from '@/data/content';
+import type { Locale } from '@/lib/i18n';
+import { getDictionary } from '@/data/content';
 
-export default function CaseStudies({ items }: { items: CaseStudy[] }) {
+interface CaseStudiesProps {
+  locale: Locale;
+}
+
+/**
+ * 工程热工参考案例卡片（配真实工业场景图与完整 alt 属性）。
+ */
+export default function CaseStudies({ locale }: CaseStudiesProps) {
+  const section = getDictionary(locale).casesSection;
+
   return (
-    <section className="cases-section" id="cases">
+    <section className="cases-section cv-auto" id="cases">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="label">Case Studies</span>
-          <h2>Real projects. Real results.</h2>
-          <p>
-            Not stock photos. Actual engineering specifications, verified performance
-            measurements and procurement details shared with every case study.
-          </p>
+        <div className="section-header">
+          <span className="label">{section.label}</span>
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
         </div>
 
         <div className="cases-grid">
-          {items.map((c, i) => (
-            <div className={`case-card reveal ${i % 2 === 1 ? 'reveal-delay-1' : ''}`} key={c.title}>
-              <div className="case-flag">{c.flag}</div>
-              <div className="case-tag">{c.tag}</div>
-              <h3>{c.title}</h3>
-              <p>{c.body}</p>
-              <div className="case-metrics">
-                {c.metrics.map((m) => (
-                  <div className="case-metric" key={m.label}>
-                    <div className="case-metric-num">{m.value}</div>
-                    <div className="case-metric-label">{m.label}</div>
-                  </div>
-                ))}
+          {section.items.map((c) => (
+            <article className="case-card" key={c.title}>
+              <div className="case-media">
+                <img
+                  src={c.image}
+                  alt={c.imageAlt}
+                  width={800}
+                  height={450}
+                  loading="lazy"
+                />
               </div>
-            </div>
+              <div className="case-body">
+                <div className="case-tag">{c.tag}</div>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+                <div className="case-metrics">
+                  {c.metrics.map((m) => (
+                    <div className="case-metric" key={m.label}>
+                      <div className="case-metric-num">{m.value}</div>
+                      <div className="case-metric-label">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

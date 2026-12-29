@@ -1,29 +1,41 @@
 import Link from 'next/link';
-import { painPoints } from '@/data/content';
+import { localeHref, type Locale } from '@/lib/i18n';
+import { getDictionary } from '@/data/content';
 
-export default function PainPoints() {
+interface PainPointsProps {
+  locale: Locale;
+}
+
+/**
+ * 三大核心工程选型入口（首位突出疏水气凝胶深冷与数据中心防凝露蓝海品类）。
+ */
+export default function PainPoints({ locale }: PainPointsProps) {
+  const section = getDictionary(locale).painSection;
+
   return (
-    <section className="pain-section">
+    <section className="pain-section cv-auto">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="label">Three Pathways</span>
-          <h2>Which challenge are you solving?</h2>
-          <p>
-            We design each system for a specific structural constraint — because a 19th-century
-            heritage wall and an industrial pipeline are not the same problem.
-          </p>
+        <div className="section-header">
+          <span className="label">{section.label}</span>
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
         </div>
 
         <div className="pain-grid">
-          {painPoints.map((p) => (
+          {section.items.map((p) => (
             <div className="pain-card" key={p.title} data-spotlight>
-              <div className={`pain-icon ${p.iconClass}`}>{p.icon}</div>
-              <span className={`label ${p.labelClass}`} style={{ marginBottom: '0.75rem', display: 'block' }}>
+              <div className={`pain-icon ${p.iconClass}`} aria-hidden="true">
+                {p.icon}
+              </div>
+              <span
+                className={`label ${p.labelClass}`}
+                style={{ marginBottom: '0.65rem', display: 'block' }}
+              >
                 {p.label}
               </span>
               <h3>{p.title}</h3>
               <p>{p.body}</p>
-              <Link href={p.href} className="pain-arrow" style={{ color: p.linkColor }}>
+              <Link href={localeHref(locale, p.href)} className="pain-arrow" style={{ color: p.linkColor }}>
                 {p.cta}
               </Link>
             </div>

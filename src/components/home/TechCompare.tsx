@@ -1,42 +1,61 @@
-import { comparisonRows } from '@/data/products';
+import type { Locale } from '@/lib/i18n';
+import { getDictionary } from '@/data/content';
+import { getComparisonRows } from '@/data/products';
 
-export default function TechCompare() {
+interface TechCompareProps {
+  locale: Locale;
+}
+
+/**
+ * 导热系数（λ 值）与等效厚度性能对比表。
+ */
+export default function TechCompare({ locale }: TechCompareProps) {
+  const section = getDictionary(locale).techCompare;
+  const rows = getComparisonRows(locale);
+
   return (
-    <section className="tech-section" id="performance">
+    <section className="tech-section cv-auto" id="performance">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="label">Performance Data</span>
-          <h2>The numbers don&apos;t lie.</h2>
-          <p>
-            Thermal conductivity (λ-value) determines actual insulation thickness needed. Lower =
-            thinner. The difference between aerogel and mineral wool is the difference between
-            20 mm and 120 mm.
-          </p>
+        <div className="section-header">
+          <span className="label">{section.label}</span>
+          <h2>{section.title}</h2>
+          <p>{section.body}</p>
         </div>
 
-        <div style={{ overflowX: 'auto', marginTop: '3rem' }}>
+        <div style={{ overflowX: 'auto', marginTop: '2.5rem' }}>
           <table className="compare-table" id="compare-tbl">
             <thead>
               <tr>
-                <th>Product</th>
-                <th>λ-Value [W/(m·K)]</th>
-                <th>Equiv. Thickness*</th>
-                <th>Fire Rating</th>
-                <th>Category</th>
+                <th>{section.colProduct}</th>
+                <th>{section.colLambda}</th>
+                <th>{section.colThickness}</th>
+                <th>{section.colFire}</th>
+                <th>{section.colCategory}</th>
               </tr>
             </thead>
             <tbody>
-              {comparisonRows.map((row) => (
-                <tr key={row.name} className={row.highlight ? 'highlight-row' : undefined} style={row.muted ? { opacity: 0.5 } : undefined}>
+              {rows.map((row) => (
+                <tr
+                  key={row.name}
+                  className={row.highlight ? 'highlight-row' : undefined}
+                  style={row.muted ? { opacity: 0.58 } : undefined}
+                >
                   <td className="product-name">{row.name}</td>
                   <td>
-                    <span className="lambda" style={row.muted ? { color: 'var(--c-text3)' } : undefined}>
+                    <span
+                      className="lambda"
+                      style={row.muted ? { color: 'var(--c-text3)' } : undefined}
+                    >
                       {row.lambda}
                     </span>
                   </td>
                   <td>
                     <div className="lambda-bar-wrap">
-                      <div className={`lambda-bar ${row.barTone}`} style={{ width: 0 }} data-w={row.bar} />
+                      <div
+                        className={`lambda-bar ${row.barTone}`}
+                        style={{ width: row.bar }}
+                        data-w={row.bar}
+                      />
                       <span>{row.thickness}</span>
                     </div>
                   </td>
@@ -45,12 +64,18 @@ export default function TechCompare() {
                   </td>
                   <td>
                     <span
-                      className={`label ${row.category === 'Eco' ? 'label-eco' : ''}`}
+                      className={`label ${
+                        row.categoryTone === 'eco'
+                          ? 'label-eco'
+                          : row.categoryTone === 'cryo'
+                            ? 'label-cryo'
+                            : ''
+                      }`}
                       style={
-                        row.category === 'Economy'
+                        row.categoryTone === 'warm'
                           ? { color: 'var(--c-warm)', fontSize: '0.68rem' }
-                          : row.category === 'Conventional'
-                            ? { fontSize: '0.75rem', color: 'var(--c-text3)' }
+                          : row.categoryTone === 'muted'
+                            ? { color: 'var(--c-text3)', fontSize: '0.72rem' }
                             : { fontSize: '0.68rem' }
                       }
                     >
@@ -64,8 +89,7 @@ export default function TechCompare() {
         </div>
 
         <p style={{ fontSize: '0.78rem', color: 'var(--c-text3)', marginTop: '1rem' }}>
-          * Thickness required for R=2.5 m²K/W equivalent. All values per manufacturer TDS,
-          tested to EN 12667.
+          {section.footnote}
         </p>
       </div>
     </section>

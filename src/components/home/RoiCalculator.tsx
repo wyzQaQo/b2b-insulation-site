@@ -1,125 +1,153 @@
 'use client';
 
 import { useState } from 'react';
+import { formatMarketNumber, type Locale } from '@/lib/i18n';
+import { getDictionary } from '@/data/content';
 
-type System = {
+interface RoiCalculatorProps {
+  locale: Locale;
+}
+
+type SystemOption = {
   value: string;
-  label: string;
+  label: Record<Locale, string>;
   lambda: number;
   priceM2: number;
   thicknesses: number[];
 };
 
-/** Per-product thickness options actually offered for sale (mm). */
-const SYSTEMS: System[] = [
+const SYSTEMS: SystemOption[] = [
   {
-    value: 'seps',
-    label: 'SEPS Graphite EPS SE-031 (λ=0.031)',
-    lambda: 0.031,
-    priceM2: 18,
-    thicknesses: [30, 45, 60, 80, 100, 120, 150, 200],
-  },
-  {
-    value: 'aerogel',
-    label: 'Aerogel TC-AG15 (λ=0.015)',
+    value: 'cryogel',
+    label: {
+      en: 'CryoGel Hydrophobic Blanket TC-CG10 (λ=0.015)',
+      de: 'CryoGel Hydrophobe Matte TC-CG10 (λ=0,015)',
+      fr: 'Matelas CryoGel hydrophobe TC-CG10 (λ=0,015)',
+      nl: 'CryoGel Hydrofobe Deken TC-CG10 (λ=0,015)',
+    },
     lambda: 0.015,
-    priceM2: 85,
+    priceM2: 92,
     thicknesses: [10, 15, 20, 25, 30, 40, 50],
   },
   {
+    value: 'dcmat',
+    label: {
+      en: 'Data Center Anti-Condensation Mat TC-DC12 (λ=0.016)',
+      de: 'RZ-Tauwasserschutz-Matte TC-DC12 (λ=0,016)',
+      fr: 'Matelas anti-condensation TC-DC12 (λ=0,016)',
+      nl: 'Datacenter Anticondensmat TC-DC12 (λ=0,016)',
+    },
+    lambda: 0.016,
+    priceM2: 78,
+    thicknesses: [10, 12, 15, 20, 25, 30, 40],
+  },
+  {
+    value: 'seps',
+    label: {
+      en: 'SEPS Graphite EPS SE-031 (λ=0.031)',
+      de: 'SEPS Graphit-EPS SE-031 (λ=0,031)',
+      fr: 'PSE graphité SE-031 (λ=0,031)',
+      nl: 'SEPS Grafiet-EPS SE-031 (λ=0,031)',
+    },
+    lambda: 0.031,
+    priceM2: 18,
+    thicknesses: [40, 60, 80, 100, 120, 150, 200],
+  },
+  {
     value: 'vip',
-    label: 'Vacuum Panel VIP-25 (λ=0.004)',
+    label: {
+      en: 'Vacuum Insulation Panel VIP-25 (λ=0.004)',
+      de: 'Vakuumdämmpaneel VIP-25 (λ=0,004)',
+      fr: 'Panneau sous vide VIP-25 (λ=0,004)',
+      nl: 'Vacuümisolatiepaneel VIP-25 (λ=0,004)',
+    },
     lambda: 0.004,
     priceM2: 140,
     thicknesses: [20, 25, 30, 40],
   },
   {
     value: 'hemp',
-    label: 'Hemp Fiber HF-50 (λ=0.038)',
+    label: {
+      en: 'Hemp Fiber Board HF-50 (λ=0.038)',
+      de: 'Hanffaser-Dämmplatte HF-50 (λ=0,038)',
+      fr: 'Panneau fibres de chanvre HF-50 (λ=0,038)',
+      nl: 'Hennepvezelplaat HF-50 (λ=0,038)',
+    },
     lambda: 0.038,
     priceM2: 28,
-    thicknesses: [30, 50, 60, 80, 100, 120],
-  },
-  {
-    value: 'cork',
-    label: 'Carbonised Cork CC-30 (λ=0.040)',
-    lambda: 0.04,
-    priceM2: 32,
-    thicknesses: [30, 40, 60, 80, 100],
+    thicknesses: [40, 60, 80, 100, 120, 140],
   },
 ];
 
-/** Reference build-up: 100 mm mineral wool, the usual code-minimum specifier. */
 const BASELINE_LAMBDA = 0.04;
 const BASELINE_THICKNESS_M = 0.1;
 const BASELINE_U = BASELINE_LAMBDA / BASELINE_THICKNESS_M; // 0.40 W/m²K
 
-export default function RoiCalculator() {
-  const [system, setSystem] = useState('seps');
-  const [thickness, setThickness] = useState(120);
+/**
+ * 交互式 U 值与年度能耗 ROI 计算器（按语言区域自动格式化数字与单位）。
+ */
+export default function RoiCalculator({ locale }: RoiCalculatorProps) {
+  const copy = getDictionary(locale).roi;
+  const [system, setSystem] = useState('cryogel');
+  const [thickness, setThickness] = useState(40);
   const [area, setArea] = useState(500);
   const [price, setPrice] = useState(0.28);
   const [hdd, setHdd] = useState(2800);
   const [result, setResult] = useState<null | {
     u: number;
-    annualKwh: number;
     savingEur: number;
     materialCost: number;
     payback: string;
     spaceDelta: number;
-    breakevenMm: number;
   }>(null);
 
   const active = SYSTEMS.find((s) => s.value === system) ?? SYSTEMS[0];
   const minT = active.thicknesses[0];
   const maxT = active.thicknesses[active.thicknesses.length - 1];
 
-  const onSystemChange = (v: string) => {
-    const next = SYSTEMS.find((s) => s.value === v) ?? SYSTEMS[0];
-    setSystem(v);
-    setThickness(next.thicknesses[Math.min(3, next.thicknesses.length - 1)]);
+  const onSystemChange = (val: string) => {
+    const next = SYSTEMS.find((s) => s.value === val) ?? SYSTEMS[0];
+    setSystem(val);
+    setThickness(next.thicknesses[Math.min(4, next.thicknesses.length - 1)]);
   };
-
-  /** Thickness (mm) at which this material matches or beats the baseline U. */
-  const breakevenMm = (s: System) => Math.ceil((BASELINE_LAMBDA / s.lambda) * 1000 / 5) * 5;
 
   const calculate = () => {
     const tM = thickness / 1000;
     const u = active.lambda / tM;
-    const deltaU = BASELINE_U - u; // negative when the build-up under-performs
+    const deltaU = BASELINE_U - u;
     const annualKwh = (deltaU * area * hdd * 24) / 1000;
     const savingEur = annualKwh * price;
     const materialCost = area * active.priceM2;
+
     setResult({
       u,
-      annualKwh,
       savingEur,
       materialCost,
-      payback: savingEur > 0 ? (materialCost / savingEur).toFixed(1) : '—',
+      payback: savingEur > 0 ? formatMarketNumber(locale, materialCost / savingEur, 1) : '—',
       spaceDelta: (BASELINE_THICKNESS_M - tM) * area,
-      breakevenMm: breakevenMm(active),
     });
   };
 
+  const formatEur = (amount: number) => {
+    const num = formatMarketNumber(locale, Math.abs(Math.round(amount)), 0);
+    return locale === 'en' || locale === 'nl' ? `€${num}` : `${num} €`;
+  };
+
   return (
-    <section className="roi-section" id="calculator">
+    <section className="roi-section cv-auto" id="calculator">
       <div className="container">
-        <div className="section-header-center reveal">
-          <span className="label">ROI Calculator</span>
-          <h2>What does upgrading your insulation actually save?</h2>
-          <p>
-            Pick a system and its thickness. We compare it against a 100 mm mineral wool build-up
-            and report the annual energy delta, material cost and how much wall depth the system
-            saves or costs you.
-          </p>
+        <div className="section-header-center">
+          <span className="label">{copy.label}</span>
+          <h2>{copy.title}</h2>
+          <p>{copy.body}</p>
         </div>
 
         <div className="roi-grid">
-          <div className="roi-form reveal">
-            <h3 style={{ marginBottom: '1.5rem', fontSize: '1.1rem' }}>Project Parameters</h3>
+          <div className="roi-form">
+            <h3 style={{ marginBottom: '1.35rem', fontSize: '1.1rem' }}>{copy.formTitle}</h3>
 
             <div className="form-group">
-              <label htmlFor="calc-product">Insulation System</label>
+              <label htmlFor="calc-product">{copy.systemLabel}</label>
               <select
                 id="calc-product"
                 className="form-select"
@@ -128,7 +156,7 @@ export default function RoiCalculator() {
               >
                 {SYSTEMS.map((s) => (
                   <option key={s.value} value={s.value}>
-                    {s.label}
+                    {s.label[locale]}
                   </option>
                 ))}
               </select>
@@ -136,96 +164,92 @@ export default function RoiCalculator() {
 
             <div className="form-group">
               <label htmlFor="calc-thickness">
-                Installed Thickness — U = {(active.lambda / (thickness / 1000)).toFixed(3)} W/m²K
+                {copy.thicknessLabel} — U ={' '}
+                {formatMarketNumber(locale, active.lambda / (thickness / 1000), 3)} W/m²K
               </label>
-              <div className="range-wrap">
-                <input
-                  id="calc-thickness"
-                  type="range"
-                  className="form-range"
-                  min={minT}
-                  max={maxT}
-                  step={5}
-                  value={thickness}
-                  onChange={(e) => setThickness(Number(e.target.value))}
-                />
-                <div className="range-val">
-                  <span>{minT} mm</span>
-                  <span>{thickness} mm</span>
-                  <span>{maxT} mm</span>
-                </div>
+              <input
+                id="calc-thickness"
+                type="range"
+                className="form-range"
+                min={minT}
+                max={maxT}
+                step={5}
+                value={thickness}
+                onChange={(e) => setThickness(Number(e.target.value))}
+              />
+              <div className="range-val">
+                <span>{minT} mm</span>
+                <span>{thickness} mm</span>
+                <span>{maxT} mm</span>
               </div>
             </div>
 
             <div className="form-group">
-              <label htmlFor="calc-area">Wall / Roof Area (m²)</label>
-              <div className="range-wrap">
-                <input
-                  id="calc-area"
-                  type="range"
-                  className="form-range"
-                  min={50}
-                  max={5000}
-                  step={50}
-                  value={area}
-                  onChange={(e) => setArea(Number(e.target.value))}
-                />
-                <div className="range-val">
-                  <span>50 m²</span>
-                  <span>{area.toLocaleString()} m²</span>
-                  <span>5,000 m²</span>
-                </div>
+              <label htmlFor="calc-area">{copy.areaLabel}</label>
+              <input
+                id="calc-area"
+                type="range"
+                className="form-range"
+                min={50}
+                max={5000}
+                step={50}
+                value={area}
+                onChange={(e) => setArea(Number(e.target.value))}
+              />
+              <div className="range-val">
+                <span>50 m²</span>
+                <span>{formatMarketNumber(locale, area)} m²</span>
+                <span>{formatMarketNumber(locale, 5000)} m²</span>
               </div>
             </div>
 
             <div className="form-group">
-              <label htmlFor="calc-price">Local Energy Price (€/kWh)</label>
-              <div className="range-wrap">
-                <input
-                  id="calc-price"
-                  type="range"
-                  className="form-range"
-                  min={0.1}
-                  max={0.5}
-                  step={0.01}
-                  value={price}
-                  onChange={(e) => setPrice(Number(e.target.value))}
-                />
-                <div className="range-val">
-                  <span>€0.10</span>
-                  <span>€{price.toFixed(2)}</span>
-                  <span>€0.50</span>
-                </div>
+              <label htmlFor="calc-price">{copy.priceLabel}</label>
+              <input
+                id="calc-price"
+                type="range"
+                className="form-range"
+                min={0.1}
+                max={0.5}
+                step={0.01}
+                value={price}
+                onChange={(e) => setPrice(Number(e.target.value))}
+              />
+              <div className="range-val">
+                <span>{formatMarketNumber(locale, 0.1, 2)} €</span>
+                <span>{formatMarketNumber(locale, price, 2)} €</span>
+                <span>{formatMarketNumber(locale, 0.5, 2)} €</span>
               </div>
             </div>
 
             <div className="form-group">
-              <label htmlFor="calc-hdd">Heating Degree Days (HDD)</label>
+              <label htmlFor="calc-hdd">{copy.hddLabel}</label>
               <select
                 id="calc-hdd"
                 className="form-select"
                 value={hdd}
                 onChange={(e) => setHdd(Number(e.target.value))}
               >
-                <option value={1800}>Mediterranean (1,800 HDD)</option>
-                <option value={2800}>Central Europe (2,800 HDD)</option>
-                <option value={3800}>Northern Europe (3,800 HDD)</option>
-                <option value={4800}>Scandinavia (4,800 HDD)</option>
+                {copy.hddOptions.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
               </select>
             </div>
 
             <button type="button" className="btn-calc" onClick={calculate}>
-              Calculate Energy Savings →
+              {copy.calcBtn}
             </button>
           </div>
 
-          <div className="roi-result reveal reveal-delay-1" id="roi-result" aria-live="polite">
+          <div className="roi-result" id="roi-result" aria-live="polite">
             {result ? (
               <>
-                <h3 style={{ marginBottom: '0.25rem' }}>Estimated Results</h3>
-                <p style={{ color: 'var(--c-text3)', fontSize: '0.8rem', marginBottom: '1.25rem' }}>
-                  {active.label} @ {thickness} mm · U = {result.u.toFixed(3)} W/m²K · baseline
-                  100 mm mineral wool, U = {BASELINE_U.toFixed(2)} W/m²K
+                <h3 style={{ marginBottom: '0.25rem' }}>{copy.resultTitle}</h3>
+                <p style={{ color: 'var(--c-text3)', fontSize: '0.8rem', marginBottom: '1rem' }}>
+                  {active.label[locale]} @ {thickness} mm · U ={' '}
+                  {formatMarketNumber(locale, result.u, 3)} W/m²K · {copy.baselineText}
                 </p>
 
                 <div className="roi-result-grid">
@@ -235,68 +259,60 @@ export default function RoiCalculator() {
                       style={{ color: result.savingEur > 0 ? 'var(--c-eco)' : 'var(--c-warm)' }}
                     >
                       {result.savingEur >= 0 ? '' : '−'}
-                      €{Math.abs(Math.round(result.savingEur)).toLocaleString()}
+                      {formatEur(result.savingEur)}
                     </div>
                     <div className="roi-metric-label">
-                      {result.savingEur >= 0 ? 'Annual Energy Savings' : 'Annual Energy Penalty'}
+                      {result.savingEur >= 0 ? copy.annualSavings : copy.annualPenalty}
                     </div>
                   </div>
 
                   <div className="roi-metric">
                     <div className="roi-metric-num" style={{ color: 'var(--c-text)' }}>
-                      {result.payback === '—' ? 'n/a' : `${result.payback} yrs`}
+                      {result.payback === '—' ? '—' : `${result.payback} ${copy.paybackUnit}`}
                     </div>
-                    <div className="roi-metric-label">Simple Payback</div>
+                    <div className="roi-metric-label">{copy.paybackLabel}</div>
                   </div>
 
                   <div className="roi-metric">
                     <div className="roi-metric-num" style={{ color: 'var(--c-text)' }}>
-                      €{Math.round(result.materialCost).toLocaleString()}
+                      {formatEur(result.materialCost)}
                     </div>
-                    <div className="roi-metric-label">Material Cost (est.)</div>
+                    <div className="roi-metric-label">{copy.materialCostLabel}</div>
                   </div>
 
                   <div className="roi-metric">
                     <div
                       className="roi-metric-num"
-                      style={{ color: result.spaceDelta >= 0 ? 'var(--c-tech)' : 'var(--c-text2)' }}
+                      style={{ color: result.spaceDelta >= 0 ? 'var(--c-cryo)' : 'var(--c-text2)' }}
                     >
                       {result.spaceDelta >= 0 ? '+' : '−'}
-                      {Math.abs(Math.round(result.spaceDelta)).toLocaleString()} m²
+                      {formatMarketNumber(locale, Math.abs(result.spaceDelta), 1)} m³
                     </div>
                     <div className="roi-metric-label">
-                      {result.spaceDelta >= 0 ? 'Wall Volume Saved' : 'Extra Wall Volume Needed'}
+                      {result.spaceDelta >= 0 ? copy.volumeSaved : copy.volumeAdded}
                     </div>
                   </div>
                 </div>
 
                 {result.savingEur <= 0 ? (
                   <div className="roi-warning">
-                    <strong>At {thickness} mm this build-up under-performs the baseline.</strong>
-                    <p style={{ color: 'var(--c-text2)', marginTop: '0.6rem', lineHeight: 1.8 }}>
-                      It would consume{' '}
-                      {Math.abs(Math.round(result.annualKwh)).toLocaleString()} kWh/yr more than
-                      100 mm mineral wool. To reach {BASELINE_U.toFixed(2)} W/m²K this material
-                      would need <strong>{result.breakevenMm.toLocaleString()} mm</strong> — far
-                      beyond any offered thickness. High-performance products like this one are
-                      specified for the space they save, not to out-perform mineral wool at equal
-                      thickness.
+                    <strong>{copy.underperformTitle}</strong>
+                    <p style={{ color: 'var(--c-text2)', marginTop: '0.5rem' }}>
+                      {copy.underperformBody}
                     </p>
                   </div>
                 ) : null}
 
                 <p style={{ fontSize: '0.78rem', color: 'var(--c-text3)', marginTop: '1rem' }}>
-                  *Indicative only: steady-state heat loss scaled by heating degree days, excluding
-                  thermal bridging, air leakage and system efficiency. Payback considers material
-                  cost against energy savings alone and does not monetise the interior space shown
-                  above, which is usually the decisive factor for thin high-performance products.
-                  Request a detailed engineering analysis with your project specification.
+                  {copy.disclaimer}
                 </p>
               </>
             ) : (
               <div className="roi-placeholder">
-                <div className="roi-placeholder-icon">🧮</div>
-                <p>Configure parameters and click Calculate to see your projected savings.</p>
+                <div className="roi-placeholder-icon" aria-hidden="true">
+                  🧮
+                </div>
+                <p>{copy.placeholder}</p>
               </div>
             )}
           </div>

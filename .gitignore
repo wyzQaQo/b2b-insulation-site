@@ -13,8 +13,9 @@
 # testing
 /coverage
 
-# next.js
+# next.js & cloudflare open-next
 /.next/
+/.open-next/
 /out/
 
 # production
@@ -23,6 +24,9 @@
 # misc
 .DS_Store
 *.pem
+*.bak
+*.bak-*
+*_contact_sheet.jpg
 
 # debug
 npm-debug.log*
@@ -30,7 +34,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
 
 # vercel

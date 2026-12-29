@@ -2,44 +2,40 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const PHRASES = [
-  'Insulation Solutions',
-  'Aerogel Technology',
-  'Sustainable Architecture',
-  'Thermal Performance',
-  'Bio-Based Systems',
-];
+interface RotatingTextProps {
+  phrases: string[];
+}
 
 /**
- * Rotating second line of the hero headline.
- *
- * The gradient text-fill lives on THIS element rather than a wrapper:
- * `background-clip:text` on a parent does not reliably paint through a nested
- * animated inline span, which left the line invisible.
+ * 首页主标题第二行轮播文案，遵循 prefers-reduced-motion 降敏要求。
  */
-export default function RotatingText() {
+export default function RotatingText({ phrases }: RotatingTextProps) {
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<'entering' | 'exiting'>('entering');
   const swap = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    if (phrases.length <= 1) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
     const interval = setInterval(() => {
       setPhase('exiting');
       swap.current = setTimeout(() => {
-        setIndex((i) => (i + 1) % PHRASES.length);
+        setIndex((i) => (i + 1) % phrases.length);
         setPhase('entering');
       }, 400);
-    }, 2800);
+    }, 3000);
 
     return () => {
       clearInterval(interval);
       if (swap.current) clearTimeout(swap.current);
     };
-  }, []);
+  }, [phrases]);
 
   return (
     <span className={`line2 r-text ${phase}`} id="hero-rotating">
-      {PHRASES[index]}
+      {phrases[index] ?? phrases[0]}
     </span>
   );
 }

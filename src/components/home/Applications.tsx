@@ -1,26 +1,35 @@
 'use client';
 
 import { useState } from 'react';
-import type { Application } from '@/data/content';
+import type { Locale } from '@/lib/i18n';
+import { getDictionary } from '@/data/content';
 
-/** Tabbed application scenarios. Replaces the original DOM-click handler. */
-export default function Applications({ items }: { items: Application[] }) {
+interface ApplicationsProps {
+  locale: Locale;
+}
+
+/**
+ * 工程应用场景选项卡，展示高清工业实拍图与关键热工选型指标。
+ */
+export default function Applications({ locale }: ApplicationsProps) {
   const [active, setActive] = useState(0);
-  const current = items[active];
+  const section = getDictionary(locale).applicationsSection;
+  const items = section.items;
+  const current = items[active] ?? items[0];
 
   return (
-    <section className="app-section" id="applications">
+    <section className="app-section cv-auto" id="applications">
       <div className="container">
-        <div className="section-header-center reveal">
-          <span className="label">Application Scenarios</span>
+        <div className="section-header-center">
+          <span className="label">{section.label}</span>
           <h2>
-            We don&apos;t just sell materials.
+            {section.titleLine1}
             <br />
-            We understand your build.
+            {section.titleLine2}
           </h2>
         </div>
 
-        <div className="app-tabs" id="app-tabs" role="tablist" aria-label="Application scenarios">
+        <div className="app-tabs" id="app-tabs" role="tablist" aria-label={section.tablistLabel}>
           {items.map((a, i) => (
             <button
               key={a.tab}
@@ -44,17 +53,21 @@ export default function Applications({ items }: { items: Application[] }) {
               role="tabpanel"
               id={`app-panel-${i}`}
               aria-labelledby={`app-tab-${i}`}
-              data-panel-id={i}
               hidden={i !== active}
               className={`app-panel ${i === active ? 'active' : ''}`}
             >
               <div className="app-panel-inner">
                 <div className="app-visual">
-                  <div className="app-vis-bg" style={{ background: a.gradient }} />
-                  <span style={{ position: 'relative', zIndex: 1, fontSize: '6rem' }}>{a.icon}</span>
+                  <img
+                    src={a.image}
+                    alt={a.imageAlt}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                  />
                 </div>
                 <div className="app-info">
-                  <span className="label">{a.label}</span>
+                  <span className="label label-cryo">{a.label}</span>
                   <h3>{a.title}</h3>
                   <p>{a.body}</p>
                   <div className="app-specs">
@@ -71,7 +84,7 @@ export default function Applications({ items }: { items: Application[] }) {
           ))}
         </div>
         <span className="sr-only" aria-live="polite">
-          Showing {current.label}
+          {section.showingPrefix}: {current.label}
         </span>
       </div>
     </section>
