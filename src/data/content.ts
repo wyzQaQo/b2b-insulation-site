@@ -993,10 +993,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           },
         ],
         promises: [
+          { icon: '🔁', title: 'Pilot-friendly MOQ', body: 'Start with 50 m² of aerogel blanket or 10 valve jackets before full rollout.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogel blanket' } },
           { icon: '⚡', title: '24-hour response', body: 'Every inquiry receives an engineering reply within one business day.' },
           { icon: '📄', title: 'Full compliance pack', body: 'CE DoP, EN 12667 / ASTM C1763 data sheets and fire test summaries included.' },
           { icon: '🎁', title: 'Free A4 sample swatches', body: 'Inspect hydrophobicity, foil finish and board compression firsthand (freight on buyer).' },
-          { icon: '🔁', title: 'Pilot-friendly MOQ', body: 'Start with 50 m² of aerogel blanket or 10 valve jackets before full rollout.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogel blanket' } },
         ],
         imprintTitle: 'Supplier Identification & Communication',
         imprintBody:
@@ -1673,10 +1673,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           },
         ],
         promises: [
+          { icon: '🔁', title: 'Geringe Pilot-MOQ', body: 'Starten Sie ab 50 m² Aerogel-Matte oder 10 Armaturenhauben.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'Aerogel-Matte' } },
           { icon: '⚡', title: 'Antwort binnen 24 Stunden', body: 'Jede Anfrage wird innerhalb eines Werktags fachkundig beantwortet.' },
           { icon: '📄', title: 'Prüfnachweise inklusive', body: 'CE-DoP, EN-12667-/ASTM-C1763-Datenblätter und Brandklassifizierung liegen bei.' },
           { icon: '🎁', title: 'Kostenfreie A4-Muster', body: 'Prüfen Sie Materialqualität und Kaschierung vorab (Frachtkosten trägt der Empfänger).' },
-          { icon: '🔁', title: 'Geringe Pilot-MOQ', body: 'Starten Sie ab 50 m² Aerogel-Matte oder 10 Armaturenhauben.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'Aerogel-Matte' } },
         ],
         imprintTitle: 'Anbieterkennzeichnung / Impressum (§ 5 DDG)',
         imprintBody:
@@ -2353,10 +2353,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           },
         ],
         promises: [
+          { icon: '🔁', title: 'MOQ pilote accessible', body: 'Démarrez dès 50 m² de matelas aérogel ou 10 housses sur mesure.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'matelas aérogel' } },
           { icon: '⚡', title: 'Réponse sous 24 heures', body: 'Chaque demande technique reçoit une réponse sous un jour ouvré.' },
           { icon: '📄', title: 'Conformité incluse', body: 'DoP CE, fiches EN 12667 / ASTM C1763 et synthèses feu joints au devis.' },
           { icon: '🎁', title: 'Échantillons A4 offerts', body: 'Vérifiez l’hydrophobie et la finition sur pièce (port à votre charge).' },
-          { icon: '🔁', title: 'MOQ pilote accessible', body: 'Démarrez dès 50 m² de matelas aérogel ou 10 housses sur mesure.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'matelas aérogel' } },
         ],
         imprintTitle: 'Identification fournisseur et contact',
         imprintBody:
@@ -3033,10 +3033,10 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
           },
         ],
         promises: [
+          { icon: '🔁', title: 'Lage pilot-MOQ', body: 'Start vanaf 50 m² aerogeldeken of 10 maatwerk matrassen.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogeldeken' } },
           { icon: '⚡', title: 'Reactie binnen 24 uur', body: 'Elke aanvraag krijgt binnen één werkdag inhoudelijk antwoord.' },
           { icon: '📄', title: 'Documentatie inbegrepen', body: 'CE DoP, EN 12667 / ASTM C1763 databladen en brandrapporten inbegrepen.' },
           { icon: '🎁', title: 'Gratis A4-monsters', body: 'Beoordeel hydrofobie en afwerking zelf (koerierskosten voor ontvanger).' },
-          { icon: '🔁', title: 'Lage pilot-MOQ', body: 'Start vanaf 50 m² aerogeldeken of 10 maatwerk matrassen.', link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogeldeken' } },
         ],
         imprintTitle: 'Leveranciersgegevens & B2B-contact',
         imprintBody:
