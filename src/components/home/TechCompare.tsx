@@ -1,6 +1,7 @@
 import type { Locale } from '@/lib/i18n';
 import { getDictionary } from '@/data/content';
 import { getComparisonRows } from '@/data/products';
+import LinkedParagraph from '@/components/shared/LinkedParagraph';
 
 interface TechCompareProps {
   locale: Locale;
@@ -19,7 +20,7 @@ export default function TechCompare({ locale }: TechCompareProps) {
         <div className="section-header">
           <span className="label">{section.label}</span>
           <h2>{section.title}</h2>
-          <p>{section.body}</p>
+          <LinkedParagraph locale={locale} text={section.body} link={section.link} />
         </div>
 
         <div style={{ overflowX: 'auto', marginTop: '2.5rem' }}>

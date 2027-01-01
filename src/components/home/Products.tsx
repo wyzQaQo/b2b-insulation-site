@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { localeHref, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/data/content';
+import LinkedParagraph from '@/components/shared/LinkedParagraph';
 import type { Product, ProductSeriesKey } from '@/data/products';
 
 interface ProductCardProps {
@@ -97,7 +98,7 @@ export default function Products({
               <br />
               {copy.titleLine2}
             </h2>
-            <p>{copy.body}</p>
+            <LinkedParagraph locale={locale} text={copy.body} link={copy.link} />
           </div>
         ) : null}
 
