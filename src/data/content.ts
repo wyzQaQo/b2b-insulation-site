@@ -963,6 +963,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'and sample kit within 24 h.',
         headerLede:
           'Contact our export engineering desk directly via email or WhatsApp, or complete the 3-step RFQ brief below for CIF/DDP pricing.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'engineering' },
         channels: [
           {
             icon: '✉️',
@@ -1643,6 +1644,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Musterpaket binnen 24 h.',
         headerLede:
           'Kontaktieren Sie unseren Direktvertrieb per E-Mail oder WhatsApp oder nutzen Sie das 3-Schritte-Anfrageformular für ein verbindliches CIF-/DDP-Angebot.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'Direktvertrieb' },
         channels: [
           {
             icon: '✉️',
@@ -2323,6 +2325,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'et échantillons sous 24 h.',
         headerLede:
           'Contactez directement notre équipe export par e-mail ou WhatsApp, ou complétez le formulaire RFQ en 3 étapes pour recevoir une offre CIF/DDP.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'export' },
         channels: [
           {
             icon: '✉️',
@@ -3002,7 +3005,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle1: 'Catalogus, TDS-pakket en',
         headerTitle2: 'monsters binnen 24 uur.',
         headerLede:
-          'Neem direct contact op via e-mail of WhatsApp, of vul het 3-stappen offerteformulier in voor een CIF Rotterdam- of DDP-prijsopgave.',
+          'Neem direct contact op via e-mail of WhatsApp, of vul het 3-stappen offerteformulier in voor een CIF Rotterdam- of DDP-prijsopgave — ook voor een aerogeldeken- of VIP-paneelproject.',
+        link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogeldeken' },
         channels: [
           {
             icon: '✉️',
