@@ -1,3 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ThermaCore 100Thermal icon">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>
-<rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g)"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M14 22c6-4 10 4 18 0s12 4 18 0M14 32c6-4 10 4 18 0s12 4 18 0M14 42c6-4 10 4 18 0s12 4 18 0"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="100thermal Industrial Insulation Logo">
+  <polygon points="10,4 54,4 60,10 60,54 54,60 10,60 4,54 4,10" fill="#111827" stroke="#F97316" stroke-width="2.4"/>
+  <rect x="13" y="15" width="11" height="34" rx="2" fill="#EA580C"/>
+  <rect x="27" y="13" width="10" height="38" rx="2" fill="#F8FAFC"/>
+  <rect x="40" y="15" width="11" height="34" rx="2" fill="#0284C7"/>
+  <line x1="32" y1="18" x2="32" y2="46" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3"/>
+</svg>
