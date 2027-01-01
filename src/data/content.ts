@@ -414,6 +414,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Performance Data',
       title: 'Thermal conductivity compared side by side.',
       body: 'Lower thermal conductivity (λ) directly reduces required insulation thickness. For cryogenic pipe racks, data center plenums and heritage walls, cutting thickness by 60–75% eliminates structural rework.',
+      link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'data center' },
       colProduct: 'Product System',
       colLambda: 'λ-Value [W/(m·K)]',
       colThickness: 'Equiv. Thickness*',
@@ -993,7 +994,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         ],
         promises: [
           { icon: '⚡', title: '24-hour response', body: 'Every inquiry receives an engineering reply within one business day.' },
-          { icon: '📄', title: 'Full compliance pack', body: 'CE DoP, EN 12667 / ASTM C1763 data sheets and fire test summaries included.' },
+          { icon: '📄', title: 'Full compliance pack', body: 'CE DoP, EN 12667 / ASTM C1763 data sheets and fire test summaries included.', link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'ASTM C1763' } },
           { icon: '🎁', title: 'Free A4 sample swatches', body: 'Inspect hydrophobicity, foil finish and board compression firsthand (freight on buyer).' },
           { icon: '🔁', title: 'Pilot-friendly MOQ', body: 'Start with 50 m² of aerogel blanket or 10 valve jackets before full rollout.' },
         ],
@@ -1093,6 +1094,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Leistungskennwerte',
       title: 'Wärmeleitfähigkeit im direkten Vergleich.',
       body: 'Je niedriger der λ-Wert, desto geringer die erforderliche Dämmdicke. In engen Rohrtrassen, Doppelböden von Rechenzentren und historischen Gebäuden entfallen dadurch kostspielige Umbauten.',
+      link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'Rechenzentren' },
       colProduct: 'Dämmsystem',
       colLambda: 'λ-Wert [W/(m·K)]',
       colThickness: 'Äquiv. Dicke*',
@@ -1215,6 +1217,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Technische Referenzszenarien',
       title: 'Berechnete Dämmleistungen in vier Einsatzfeldern.',
       body: 'Praxisnahe Auslegungsbeispiele auf Basis von EN ISO 6946 und Taupunktberechnungen zur Unterstützung Ihrer Materialwahl.',
+      link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'Taupunktberechnungen' },
       items: [
         {
           tag: 'Kryogen-Rohrbau · LNG & Flüssig-N₂',
@@ -1550,6 +1553,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Transparente Berechnung.',
         headerLede:
           'Prüfen Sie unsere Referenzszenarien für Kryogenik, Rechenzentren und Bestandssanierung — und berechnen Sie Ihren individuellen Aufbau im ROI-Rechner.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'Rechenzentren' },
       },
       about: {
         headerLabel: 'Über ThermaCore',
@@ -1670,7 +1674,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         ],
         promises: [
           { icon: '⚡', title: 'Antwort binnen 24 Stunden', body: 'Jede Anfrage wird innerhalb eines Werktags fachkundig beantwortet.' },
-          { icon: '📄', title: 'Prüfnachweise inklusive', body: 'CE-DoP, EN-12667-/ASTM-C1763-Datenblätter und Brandklassifizierung liegen bei.' },
+          { icon: '📄', title: 'Prüfnachweise inklusive', body: 'CE-DoP, EN-12667-/ASTM-C1763-Datenblätter und Brandklassifizierung liegen bei.', link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'ASTM-C1763' } },
           { icon: '🎁', title: 'Kostenfreie A4-Muster', body: 'Prüfen Sie Materialqualität und Kaschierung vorab (Frachtkosten trägt der Empfänger).' },
           { icon: '🔁', title: 'Geringe Pilot-MOQ', body: 'Starten Sie ab 50 m² Aerogel-Matte oder 10 Armaturenhauben.' },
         ],
@@ -1729,6 +1733,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Choix par contrainte',
       title: 'Quelle contrainte thermique devez-vous résoudre\u202F?',
       body: 'Chaque gamme répond à une contrainte précise de transfert thermique, de point de rosée ou d’encombrement — des conduites GNL à −200 °C aux façades patrimoniales.',
+      link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'GNL' },
       items: [
         {
           icon: '❄️',
@@ -1769,6 +1774,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Données de performance',
       title: 'Comparatif direct de conductivité thermique.',
       body: 'Plus la valeur lambda est faible, plus l’épaisseur isolante diminue. Sur les racks de tuyauterie, les plénums de data centers et le bâti ancien, gagner 60 à 75 % d’épaisseur évite des reprises lourdes.',
+      link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'data centers' },
       colProduct: 'Système isolant',
       colLambda: 'Valeur λ [W/(m·K)]',
       colThickness: 'Épaisseur équiv.*',
@@ -1891,6 +1897,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Études techniques de référence',
       title: 'Performances calculées sur quatre cas industriels.',
       body: 'Exemples d’ingénierie modélisés selon EN ISO 6946 et le calcul de point de rosée afin d’orienter votre prescription.',
+      link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'point de rosée' },
       items: [
         {
           tag: 'Tuyauterie cryogénique · GNL et N₂ liquide',
@@ -2346,7 +2353,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         ],
         promises: [
           { icon: '⚡', title: 'Réponse sous 24 heures', body: 'Chaque demande technique reçoit une réponse sous un jour ouvré.' },
-          { icon: '📄', title: 'Conformité incluse', body: 'DoP CE, fiches EN 12667 / ASTM C1763 et synthèses feu joints au devis.' },
+          { icon: '📄', title: 'Conformité incluse', body: 'DoP CE, fiches EN 12667 / ASTM C1763 et synthèses feu joints au devis.', link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'ASTM C1763' } },
           { icon: '🎁', title: 'Échantillons A4 offerts', body: 'Vérifiez l’hydrophobie et la finition sur pièce (port à votre charge).' },
           { icon: '🔁', title: 'MOQ pilote accessible', body: 'Démarrez dès 50 m² de matelas aérogel ou 10 housses sur mesure.' },
         ],
@@ -2446,6 +2453,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Prestatiecijfers',
       title: 'Warmtegeleiding direct naast elkaar vergeleken.',
       body: 'Een lagere λ-waarde betekent direct minder isolatiedikte. Bij krappe leidingbruggen, verhoogde datacentervloeren en monumenten voorkom je dure constructieve aanpassingen.',
+      link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'datacentervloeren' },
       colProduct: 'Isolatiesysteem',
       colLambda: 'λ-waarde [W/(m·K)]',
       colThickness: 'Equiv. dikte*',
@@ -2568,6 +2576,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Technische referentiescenario’s',
       title: 'Berekende isolatieprestaties in vier sectoren.',
       body: 'Representatieve engineering-uitwerkingen op basis van EN ISO 6946 en dauwpuntberekeningen om je materiaalkeuze te onderbouwen.',
+      link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'dauwpuntberekeningen' },
       items: [
         {
           tag: 'Cryogeen leidingwerk · LNG & vloeibare N₂',
@@ -2903,6 +2912,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Transparante berekening.',
         headerLede:
           'Bekijk onze engineering-scenario’s voor cryogene leidingen, datacenters en renovatie — en reken direct je eigen gevel- of dakopbouw door in de ROI-calculator.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'datacenters' },
       },
       about: {
         headerLabel: 'Over ThermaCore',
@@ -3023,7 +3033,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         ],
         promises: [
           { icon: '⚡', title: 'Reactie binnen 24 uur', body: 'Elke aanvraag krijgt binnen één werkdag inhoudelijk antwoord.' },
-          { icon: '📄', title: 'Documentatie inbegrepen', body: 'CE DoP, EN 12667 / ASTM C1763 databladen en brandrapporten inbegrepen.' },
+          { icon: '📄', title: 'Documentatie inbegrepen', body: 'CE DoP, EN 12667 / ASTM C1763 databladen en brandrapporten inbegrepen.', link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'ASTM C1763' } },
           { icon: '🎁', title: 'Gratis A4-monsters', body: 'Beoordeel hydrofobie en afwerking zelf (koerierskosten voor ontvanger).' },
           { icon: '🔁', title: 'Lage pilot-MOQ', body: 'Start vanaf 50 m² aerogeldeken of 10 maatwerk matrassen.' },
         ],

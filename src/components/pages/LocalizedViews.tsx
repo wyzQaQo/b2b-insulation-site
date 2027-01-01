@@ -257,16 +257,17 @@ export function IndustriesView({ locale }: ViewProps) {
                   <h3 style={{ fontSize: '1.46rem', margin: '0.45rem 0 0.7rem', lineHeight: 1.3 }}>
                     {ind.headline}
                   </h3>
-                  <p
+                  <LinkedParagraph
+                    locale={locale}
+                    text={ind.body}
+                    link={ind.link}
                     style={{
                       color: 'var(--c-text2)',
                       lineHeight: 1.82,
                       marginBottom: '1.35rem',
                       fontSize: '0.93rem',
                     }}
-                  >
-                    {ind.body}
-                  </p>
+                  />
 
                   <div className="app-specs" style={{ marginBottom: '1.35rem' }}>
                     {ind.specs.map((s) => (
@@ -509,11 +510,12 @@ export function ContactView({ locale }: ViewProps) {
                 </span>
                 <div>
                   <h3 style={{ fontSize: '0.96rem', marginBottom: '0.3rem' }}>{p.title}</h3>
-                  <p style={{ color: 'var(--c-text2)', fontSize: '0.86rem', lineHeight: 1.7 }}>
-                    {p.link ? (
-                      <LinkedParagraph locale={locale} text={p.body} link={p.link} />
-                    ) : p.body}
-                  </p>
+                  <LinkedParagraph
+                    locale={locale}
+                    text={p.body}
+                    link={p.link}
+                    style={{ color: 'var(--c-text2)', fontSize: '0.86rem', lineHeight: 1.7 }}
+                  />
                 </div>
               </div>
             ))}
