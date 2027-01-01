@@ -19,6 +19,7 @@ export type PainPoint = {
   cta: string;
   linkColor: string;
   href: string;
+  link?: { slug: string; anchor: string };
 };
 
 export type ApplicationItem = {
@@ -40,6 +41,7 @@ export type IndustryItem = {
   imageAlt: string;
   productSlugs: string[];
   specs: { k: string; v: string }[];
+  link?: { slug: string; anchor: string };
 };
 
 export type CaseStudyItem = {
@@ -49,6 +51,7 @@ export type CaseStudyItem = {
   image: string;
   imageAlt: string;
   metrics: { value: string; label: string }[];
+  link?: { slug: string; anchor: string };
 };
 
 export type CertItem = {
@@ -79,6 +82,7 @@ export type SiteDictionary = {
     line1: string;
     phrases: string[];
     sub: string;
+    link?: { slug: string; anchor: string };
     primaryCta: string;
     secondaryCta: string;
     imageAlt: string;
@@ -90,12 +94,14 @@ export type SiteDictionary = {
     label: string;
     title: string;
     body: string;
+    link?: { slug: string; anchor: string };
     items: PainPoint[];
   };
   techCompare: {
     label: string;
     title: string;
     body: string;
+    link?: { slug: string; anchor: string };
     colProduct: string;
     colLambda: string;
     colThickness: string;
@@ -108,6 +114,7 @@ export type SiteDictionary = {
     titleLine1: string;
     titleLine2: string;
     body: string;
+    link?: { slug: string; anchor: string };
     moqLabel: string;
     leadLabel: string;
     fireLabel: string;
@@ -139,6 +146,7 @@ export type SiteDictionary = {
     label: string;
     title: string;
     body: string;
+    link?: { slug: string; anchor: string };
     items: CaseStudyItem[];
   };
   faqSection: {
@@ -246,6 +254,7 @@ export type SiteDictionary = {
       headerTitle1: string;
       headerTitle2: string;
       headerLede: string;
+      link?: { slug: string; anchor: string };
       portfolioLabel: string;
       portfolioTitle: string;
       portfolioBody: string;
@@ -268,6 +277,7 @@ export type SiteDictionary = {
       headerTitle1: string;
       headerTitle2: string;
       headerLede: string;
+      link?: { slug: string; anchor: string };
       recommendedLabel: string;
       discussBtn: string;
       items: IndustryItem[];
@@ -277,15 +287,18 @@ export type SiteDictionary = {
       headerTitle1: string;
       headerTitle2: string;
       headerLede: string;
+      link?: { slug: string; anchor: string };
     };
     about: {
       headerLabel: string;
       headerTitle1: string;
       headerTitle2: string;
       headerLede: string;
+      link?: { slug: string; anchor: string };
       whatLabel: string;
       whatTitle: string;
       whatBody: string;
+      whatBodyLink?: { slug: string; anchor: string };
       capabilities: { icon: string; title: string; body: string }[];
       timelineLabel: string;
       timelineTitle: string;
@@ -302,8 +315,9 @@ export type SiteDictionary = {
       headerTitle1: string;
       headerTitle2: string;
       headerLede: string;
+      link?: { slug: string; anchor: string };
       channels: { icon: string; label: string; value: string; href?: string; note: string }[];
-      promises: { icon: string; title: string; body: string }[];
+      promises: { icon: string; title: string; body: string; link?: { slug: string; anchor: string } }[];
       imprintTitle: string;
       imprintBody: string;
     };
@@ -333,6 +347,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         'Bio-Based Building Envelopes',
       ],
       sub: 'Factory-direct hydrophobic silica aerogel blankets for LNG cryogenic piping and AI data center chilled-water lines, alongside vacuum insulation panels, bio-based boards and ETICS systems with full EN/CE documentation.',
+        link: { slug: 'vacuum-insulation-panel-vip-25', anchor: 'insulation panel' },
       primaryCta: 'Request Tech Catalog',
       secondaryCta: 'Explore 9 Systems →',
       imageAlt:
@@ -358,6 +373,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Engineering Pathways',
       title: 'Which thermal constraint are you solving?',
       body: 'Every material line is matched to a specific heat-transfer, condensation or envelope-depth constraint — from −200 °C LNG pipe racks to slim heritage façades.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'condensation' },
       items: [
         {
           icon: '❄️',
@@ -520,6 +536,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Engineering Reference Studies',
       title: 'Calculated thermal performance across four sectors.',
       body: 'Representative engineering specifications modeled with EN ISO 6946 heat-transfer and dew-point condensation calculations to guide material selection.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'condensation' },
       items: [
         {
           tag: 'Cryogenic Pipework · LNG & Liquid N₂',
@@ -728,6 +745,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Cryogenic to architectural.',
         headerLede:
           'From hydrophobic cryogenic aerogel blankets (−200 °C) and data center anti-condensation mats to VIP panels, bio-based boards and ETICS kits — MOQ from 50 m² with full CE/EN documentation.',
+        link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'hydrophobic' },
         portfolioLabel: 'Filterable Catalog',
         portfolioTitle: 'Compare specifications by series',
         portfolioBody: 'Filter between our Cryogenic & Data Center hydrophobic aerogel series, Ultra-Thin, Bio-Based and Economy lines.',
@@ -751,6 +769,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Purpose-built thermal specs.',
         headerLede:
           'Cryogenic LNG piping, hyperscale AI data center chilled-water halls, petrochemical steam racks, historic façades and cold storage each solve a different heat-transfer problem.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'chilled-water' },
         recommendedLabel: 'Recommended Systems',
         discussBtn: 'Discuss Specifications With an Engineer →',
         items: [
@@ -759,6 +778,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             name: 'Cryogenic & LNG Piping',
             headline: 'Sub-zero hydrophobic protection down to −200 °C',
             body: 'LNG terminals, liquid-nitrogen distribution and industrial gas skids face severe CUI corrosion and brittle foam cracking during cool-down cycles. Hydrophobic CryoGel TC-CG10 wraps straight lines and elbows without contraction joints, paired with removable TC-CJ20 jackets on valves.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'jacket' },
             image: '/images/industries/cryogenic-lng-piping.webp',
             imageAlt: 'Insulated LNG cryogenic stainless steel piping rack at an industrial gas terminal',
             productSlugs: ['cryogel-hydrophobic-blanket-tc-cg10', 'cryo-valve-jacket-tc-cj20'],
@@ -852,6 +872,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Transparent calculations.',
         headerLede:
           'Review cryogenic CUI control, data center dew-point sizing and heritage U-value studies — then model your own wall or roof assembly in the calculator below.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'data center' },
       },
       about: {
         headerLabel: 'About ThermaCore',
@@ -859,10 +880,12 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Engineered for export specs.',
         headerLede:
           'ThermaCore Solutions (100thermal.com) supplies hydrophobic aerogel blankets, cryogenic valve jackets, VIP panels, bio-based boards and ETICS systems directly to European and global industrial contractors.',
+        link: { slug: 'hemp-fiber-board-hf-50', anchor: 'bio-based' },
         whatLabel: 'Operating Model',
         whatTitle: 'Technical specifications backed by test reports.',
         whatBody:
           'We focus on verifiable thermal physics: hydrophobic aerogel blanketing for sub-zero and data center condensation control, evacuated silica VIP panels, bio-based boards and matched ETICS assemblies — supported by responsive engineering review.',
+        whatBodyLink: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogel' },
         capabilities: [
           {
             icon: '❄️',
@@ -1003,6 +1026,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         'Ökologische Gebäudehüllen',
       ],
       sub: 'Hydrophobe Kieselsäure-Aerogel-Dämmmatten ab Werk für tiefkalte LNG-Rohrleitungen und Kaltwassertrassen in Rechenzentren sowie Vakuumdämmpaneele, Naturdämmstoffe und WDVS mit vollständigen CE-/EN-Nachweisen.',
+        link: { slug: 'vacuum-insulation-panel-vip-25', anchor: 'Vakuumdämmpaneel' },
       primaryCta: 'Technikkatalog anfordern',
       secondaryCta: 'Alle 9 Systeme entdecken →',
       imageAlt:
@@ -1028,6 +1052,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Auswahl nach Anforderung',
       title: 'Welche thermische Aufgabe möchten Sie lösen?',
       body: 'Jede Produktlinie ist auf eine klare bauphysikalische oder anlagentechnische Anforderung ausgelegt — von −200 °C LNG-Rohrbrücken bis zur schlanken Denkmal-Fassade.',
+        link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'LNG' },
       items: [
         {
           icon: '❄️',
@@ -1398,6 +1423,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Von Kryogenik bis Fassade.',
         headerLede:
           'Von hydrophoben Kryogen-Aerogelmatten (−200 °C) und Rechenzentrums-Tauwasserschutz bis zu VIP-Paneelen, Naturdämmstoffen und WDVS — ab 50 m² MOQ mit vollständigen CE-/EN-Unterlagen.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'Rechenzentrums' },
         portfolioLabel: 'Filterbarer Katalog',
         portfolioTitle: 'Systeme nach Produktreihe vergleichen',
         portfolioBody: 'Wählen Sie zwischen Kryogenik & Rechenzentren, Ultradünn, Öko-Serie und wirtschaftlichen Systemen.',
@@ -1421,6 +1447,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Präzise thermische Auslegung.',
         headerLede:
           'LNG-Kryogenleitungen, KI-Rechenzentrums-Kaltwasser, petrochemische Dampfleitungen, Baudenkmäler und Tiefkühllager stellen jeweils eigene physikalische Anforderungen.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'Rechenzentrums' },
         recommendedLabel: 'Empfohlene Systeme',
         discussBtn: 'Projekt mit einem Ingenieur besprechen →',
         items: [
@@ -1429,6 +1456,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             name: 'Kryogenik & LNG-Rohrleitungen',
             headline: 'Hydrophober Tiefkälteschutz bis −200 °C',
             body: 'LNG-Terminals, Flüssigstickstoff-Verteilnetze und Industriegas-Anlagen sind stark durch CUI-Korrosion und Rissbildung bei Kältezyklen gefährdet. Hydrophobes CryoGel TC-CG10 ummantelt Leitungen ohne starre Dehnungsfugen — ergänzt durch abnehmbare TC-CJ20-Ventilhauben.',
+        link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'Hydrophobe' },
             image: '/images/industries/cryogenic-lng-piping.webp',
             imageAlt: 'Gedämmte kryogene LNG-Edelstahlrohrleitungen in einer Industrieanlage',
             productSlugs: ['cryogel-hydrophobic-blanket-tc-cg10', 'cryo-valve-jacket-tc-cj20'],
@@ -1529,10 +1557,12 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Dokumentiert für den EU-Export.',
         headerLede:
           'ThermaCore Solutions (100thermal.com) liefert hydrophobe Aerogel-Dämmmatten, abnehmbare Kryogen-Armaturenhauben, VIP-Paneele, Öko-Dämmplatten und WDVS-Systeme direkt an Industrie- und Bauunternehmen.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'Armaturen' },
         whatLabel: 'Arbeitsweise',
         whatTitle: 'Verifizierbare Bauphysik statt Handelsaufschlag.',
         whatBody:
           'Wir konzentrieren uns auf belastbare Prüfwerte: hydrophobes Aerogel gegen CUI und Kondensat in Rechenzentren, evakuierte VIP-Paneele, nachwachsende Dämmstoffe und abgestimmte WDVS-Systeme — inklusive direkter Ingenieurbetreuung.',
+        whatBodyLink: { slug: 'aerogel-blanket-tc-ag15', anchor: 'Aerogel' },
         capabilities: [
           {
             icon: '❄️',
@@ -1673,6 +1703,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         'Enveloppes biosourcées',
       ],
       sub: 'Matelas en aérogel de silice hydrophobe directs usine pour tuyauteries cryogéniques GNL et réseaux d’eau glacée de data centers, complétés par nos panneaux VIP, isolants biosourcés et systèmes ITE certifiés CE/EN.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'data centers' },
       primaryCta: 'Demander le catalogue',
       secondaryCta: 'Découvrir les 9 systèmes →',
       imageAlt:
@@ -2068,6 +2099,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'De la cryogénie au bâtiment.',
         headerLede:
           'Des matelas aérogel cryogéniques hydrophobes (−200 °C) et solutions anti-condensation data center aux panneaux VIP, biosourcés et ITE — MOQ dès 50 m² avec documentation CE/EN.',
+        link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'hydrophobe' },
         portfolioLabel: 'Catalogue filtrable',
         portfolioTitle: 'Comparer les systèmes par série',
         portfolioBody: 'Filtrez entre nos gammes Cryogénie et Data Centers, Ultra-Mince, Biosourcée et Économique.',
@@ -2091,6 +2123,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Des réponses thermiques dédiées.',
         headerLede:
           'Conduites GNL cryogéniques, salles d’eau glacée en data center IA, tuyauteries vapeur, façades classées et entrepôts frigorifiques obéissent à des contraintes physiques distinctes.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'data center' },
         recommendedLabel: 'Systèmes préconisés',
         discussBtn: 'Échanger avec un ingénieur →',
         items: [
@@ -2099,6 +2132,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             name: 'Cryogénie et tuyauteries GNL',
             headline: 'Protection hydrophobe jusqu’à −200 °C',
             body: 'Les terminaux GNL et réseaux d’azote liquide subissent la corrosion CUI et la fissuration des isolants rigides. CryoGel TC-CG10 s’enroule sans joints de contraction et se complète des housses démontables TC-CJ20 sur vannes.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'vannes' },
             image: '/images/industries/cryogenic-lng-piping.webp',
             imageAlt: 'Conduites cryogéniques GNL calorifugées sur site industriel',
             productSlugs: ['cryogel-hydrophobic-blanket-tc-cg10', 'cryo-valve-jacket-tc-cj20'],
@@ -2192,6 +2226,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Calculs transparents.',
         headerLede:
           'Consultez nos cas d’ingénierie en cryogénie, data centers et réhabilitation, puis modélisez votre propre paroi dans notre calculateur ROI.',
+        link: { slug: 'datacenter-anticondensation-mat-tc-dc12', anchor: 'data centers' },
       },
       about: {
         headerLabel: 'À propos de ThermaCore',
@@ -2199,6 +2234,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Conçue pour les normes UE.',
         headerLede:
           'ThermaCore Solutions (100thermal.com) fournit matelas aérogel hydrophobes, housses cryogéniques, panneaux VIP, isolants biosourcés et systèmes ITE aux maîtres d’œuvre et industriels.',
+        link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'matelas' },
         whatLabel: 'Notre approche',
         whatTitle: 'Des spécifications étayées par des rapports d’essais.',
         whatBody:
@@ -2343,6 +2379,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         'Biobased Gevelisolatie',
       ],
       sub: 'Direct leverbare hydrofobe silica-aerogeldekens voor cryogene LNG-leidingen en gekoeld-waternetten in datacenters, plus vacuümisolatiepanelen, biobased platen en ETICS-systemen met volledige CE/EN-documentatie.',
+        link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogel' },
       primaryCta: 'Vraag catalogus aan',
       secondaryCta: 'Bekijk alle 9 systemen →',
       imageAlt:
@@ -2368,6 +2405,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
       label: 'Keuze per uitdaging',
       title: 'Welke thermische uitdaging los je op?',
       body: 'Elke productlijn is afgestemd op een concrete warmtedoorgangs-, condensatie- of diktebeperking — van −200 °C LNG-leidingbruggen tot slanke monumentale gevels.',
+        link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'LNG' },
       items: [
         {
           icon: '❄️',
@@ -2738,6 +2776,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Van cryogeen tot gevel.',
         headerLede:
           'Van hydrofobe cryogene aerogeldekens (−200 °C) en anticondensmatten voor datacenters tot VIP-panelen, biobased platen en ETICS — vanaf 50 m² MOQ met CE/EN-documentatie.',
+        link: { slug: 'vacuum-insulation-panel-vip-25', anchor: 'VIP' },
         portfolioLabel: 'Filterbare catalogus',
         portfolioTitle: 'Vergelijk systemen per serie',
         portfolioBody: 'Filter direct tussen Cryogeen & Datacenters, Ultradun, Biobased en Rendementssystemen.',
@@ -2761,6 +2800,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Gerichte thermische oplossingen.',
         headerLede:
           'Cryogene LNG-leidingen, gekoeld water in AI-datacenters, petrochemische stoomleidingen, monumentale panden en koelhuizen vragen elk om een eigen isolatieopbouw.',
+        link: { slug: 'cryogel-hydrophobic-blanket-tc-cg10', anchor: 'LNG' },
         recommendedLabel: 'Aanbevolen systemen',
         discussBtn: 'Bespreek je project met een engineer →',
         items: [
@@ -2769,6 +2809,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
             name: 'Cryogeen & LNG-leidingwerk',
             headline: 'Hydrofobe koude-isolatie tot −200 °C',
             body: 'LNG-terminals en stikstofleidingen lopen risico op CUI-corrosie en scheurvorming bij afkoelcycli. Hydrofobe CryoGel TC-CG10 wikkelt strak zonder krimpvoegen en combineert naadloos met demontabele TC-CJ20 afsluitermatrassen.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'afsluiter' },
             image: '/images/industries/cryogenic-lng-piping.webp',
             imageAlt: 'Geïsoleerde cryogene LNG-leidingen op een industriële terminal',
             productSlugs: ['cryogel-hydrophobic-blanket-tc-cg10', 'cryo-valve-jacket-tc-cj20'],
@@ -2869,10 +2910,12 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle2: 'Afgestemd op EU-bestekken.',
         headerLede:
           'ThermaCore Solutions (100thermal.com) levert hydrofobe aerogeldekens, cryogene afsluitermatrassen, VIP-panelen, biobased platen en ETICS-systemen rechtstreeks aan aannemers en industriële installateurs.',
+        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'afsluiter' },
         whatLabel: 'Onze aanpak',
         whatTitle: 'Meetbare isolatiewaarden onderbouwd met testrapporten.',
         whatBody:
           'We richten ons op aantoonbare bouwfysica: hydrofobe aerogel tegen CUI en datacenter-condensatie, vacuümpanelen, biobased isolatie en complete ETICS-pakketten met directe engineeringondersteuning.',
+        whatBodyLink: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogel' },
         capabilities: [
           {
             icon: '❄️',

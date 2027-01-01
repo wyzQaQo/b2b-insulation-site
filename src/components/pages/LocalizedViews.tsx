@@ -3,6 +3,7 @@ import { localeHref, type Locale } from '@/lib/i18n';
 import { getDictionary, getProductBySlug } from '@/data/content';
 import { getProducts } from '@/data/products';
 import PageHeader from '@/components/layout/PageHeader';
+import LinkedParagraph from '@/components/shared/LinkedParagraph';
 import Hero from '@/components/home/Hero';
 import Ticker from '@/components/home/Ticker';
 import Stats from '@/components/home/Stats';
@@ -56,6 +57,7 @@ export function ProductsView({ locale }: ViewProps) {
   return (
     <>
       <PageHeader
+        locale={locale}
         id="top"
         label={pCopy.headerLabel}
         title={
@@ -66,6 +68,7 @@ export function ProductsView({ locale }: ViewProps) {
           </>
         }
         lede={pCopy.headerLede}
+        ledeLink={pCopy.link}
       />
 
       <TechCompare locale={locale} />
@@ -211,6 +214,7 @@ export function IndustriesView({ locale }: ViewProps) {
   return (
     <>
       <PageHeader
+        locale={locale}
         label={copy.headerLabel}
         title={
           <>
@@ -220,6 +224,7 @@ export function IndustriesView({ locale }: ViewProps) {
           </>
         }
         lede={copy.headerLede}
+        ledeLink={copy.link}
       />
 
       <Stats items={dict.stats} />
@@ -319,6 +324,7 @@ export function SolutionsView({ locale }: ViewProps) {
   return (
     <>
       <PageHeader
+        locale={locale}
         label={copy.headerLabel}
         title={
           <>
@@ -328,6 +334,7 @@ export function SolutionsView({ locale }: ViewProps) {
           </>
         }
         lede={copy.headerLede}
+        ledeLink={copy.link}
       />
       <CaseStudies locale={locale} />
       <RoiCalculator locale={locale} />
@@ -347,6 +354,7 @@ export function AboutView({ locale }: ViewProps) {
   return (
     <>
       <PageHeader
+        locale={locale}
         label={copy.headerLabel}
         title={
           <>
@@ -356,6 +364,7 @@ export function AboutView({ locale }: ViewProps) {
           </>
         }
         lede={copy.headerLede}
+        ledeLink={copy.link}
       />
 
       <Stats items={dict.stats} />
@@ -365,7 +374,7 @@ export function AboutView({ locale }: ViewProps) {
           <div className="section-header">
             <span className="label">{copy.whatLabel}</span>
             <h2>{copy.whatTitle}</h2>
-            <p>{copy.whatBody}</p>
+            <LinkedParagraph locale={locale} text={copy.whatBody} link={copy.whatBodyLink} />
           </div>
 
           <div className="capability-grid">
@@ -447,6 +456,7 @@ export function ContactView({ locale }: ViewProps) {
   return (
     <>
       <PageHeader
+        locale={locale}
         label={copy.headerLabel}
         title={
           <>
@@ -456,6 +466,7 @@ export function ContactView({ locale }: ViewProps) {
           </>
         }
         lede={copy.headerLede}
+        ledeLink={copy.link}
       />
 
       <section style={{ padding: '2.5rem 0 2rem' }}>
@@ -499,7 +510,9 @@ export function ContactView({ locale }: ViewProps) {
                 <div>
                   <h3 style={{ fontSize: '0.96rem', marginBottom: '0.3rem' }}>{p.title}</h3>
                   <p style={{ color: 'var(--c-text2)', fontSize: '0.86rem', lineHeight: 1.7 }}>
-                    {p.body}
+                    {p.link ? (
+                      <LinkedParagraph locale={locale} text={p.body} link={p.link} />
+                    ) : p.body}
                   </p>
                 </div>
               </div>
