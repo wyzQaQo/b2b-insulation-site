@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LinkedParagraph from '@/components/shared/LinkedParagraph';
 import { localeHref, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/data/content';
 import ThreadsBackground from './ThreadsBackground';
@@ -32,7 +33,12 @@ export default function Hero({ locale }: HeroProps) {
               <RotatingText phrases={dict.hero.phrases} />
             </h1>
 
-            <p className="hero-sub">{dict.hero.sub}</p>
+            <LinkedParagraph
+        locale={locale}
+        text={dict.hero.sub}
+        link={dict.hero.link}
+        className="hero-sub"
+      />
 
             <div className="hero-btns">
               <span className="magnet-wrap">

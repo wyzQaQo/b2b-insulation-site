@@ -1,4 +1,5 @@
 import type { Locale } from '@/lib/i18n';
+import LinkedParagraph from '@/components/shared/LinkedParagraph';
 import { getDictionary } from '@/data/content';
 
 interface CaseStudiesProps {
@@ -35,7 +36,7 @@ export default function CaseStudies({ locale }: CaseStudiesProps) {
               <div className="case-body">
                 <div className="case-tag">{c.tag}</div>
                 <h3>{c.title}</h3>
-                <p>{c.body}</p>
+                <LinkedParagraph locale={locale} text={c.body} link={c.link} />
                 <div className="case-metrics">
                   {c.metrics.map((m) => (
                     <div className="case-metric" key={m.label}>

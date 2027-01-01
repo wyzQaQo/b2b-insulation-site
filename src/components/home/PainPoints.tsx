@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LinkedParagraph from '@/components/shared/LinkedParagraph';
 import { localeHref, type Locale } from '@/lib/i18n';
 import { getDictionary } from '@/data/content';
 
@@ -34,7 +35,7 @@ export default function PainPoints({ locale }: PainPointsProps) {
                 {p.label}
               </span>
               <h3>{p.title}</h3>
-              <p>{p.body}</p>
+              <LinkedParagraph locale={locale} text={p.body} link={p.link} />
               <Link href={localeHref(locale, p.href)} className="pain-arrow" style={{ color: p.linkColor }}>
                 {p.cta}
               </Link>
