@@ -2246,6 +2246,7 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         whatTitle: 'Des spécifications étayées par des rapports d’essais.',
         whatBody:
           'Nous privilégions la physique thermique mesurable\u202F: aérogel hydrophobe contre la CUI et la condensation en data center, panneaux VIP, matériaux biosourcés et ensembles ITE complets avec accompagnement technique.',
+        whatBodyLink: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aérogel' },
         capabilities: [
           {
             icon: '❄️',
