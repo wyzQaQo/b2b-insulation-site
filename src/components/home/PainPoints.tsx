@@ -19,7 +19,7 @@ export default function PainPoints({ locale }: PainPointsProps) {
         <div className="section-header">
           <span className="label">{section.label}</span>
           <h2>{section.title}</h2>
-          <p>{section.body}</p>
+          <LinkedParagraph locale={locale} text={section.body} link={section.link} />
         </div>
 
         <div className="pain-grid">
