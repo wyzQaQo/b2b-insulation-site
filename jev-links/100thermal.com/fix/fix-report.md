@@ -5,10 +5,11 @@
 ## 1. 生产真相源
 - GitHub 仓库：`wyzQaQo/b2b-insulation-site`
 - 生产分支：`feat/blue-ocean-mwg-seo-20261229`（当前 tip `9c4faa4`，Merge PR #9）
-- `main` 停留在 `eb36812`（2026-10-11，比 feat 少 23 个提交，无内链改造），**不是线上**；CI 只在 push `main` 触发，所以 CI 目前对线上无效，见第 8 节。
+- `main` 停留在 `eb36812`（2026-10-11，比 feat 少 25 个提交，无内链改造），**不是线上**；CI 只在 push `main` 触发，所以 CI 目前对线上无效，见第 8 节。
 - 线上部署：Cloudflare Worker `b2b-insulation-site`（`b2b-insulation-site.xxxonbyon.workers.dev`）
 - 修复前版本：`9c19a4b1-9525-41a2-9679-bea62989e99c`（commit 6b547a7）
-- 修复后线上版本：**`b20f946a-913d-4959-b120-f2371f1bf896`**（2027-01-02T00:06Z 构建于 .41，commit `9c4faa4`）
+- 修复后线上版本：**`b20f946a-913d-4959-b120-f2371f1bf896`**（2027-01-02T00:11:52Z 部署 100%，由 .41 构建 commit `9c4faa4`）
+  - 中间版本 `08e124eb-d1eb-4594-bf01-c6e114dfc44a`（2027-01-01T23:44Z，feat tip `2e3a29b`，不含 r3/r4）已被 b20f946a 取代，线上不再存在。
 
 ## 2. 修复方式
 - 在 `src/data/content.ts` 的目标段落字段上新增 `link: { slug, anchor }`，`anchor` 必须是该段落原文中已出现的产品词。
@@ -89,7 +90,7 @@
 
 建议（按优先级）：
 1. **立即**：在 GitHub 上保护 `main`，或把 CI 触发分支改为 `feat/blue-ocean-mwg-seo-20261229`（或同时监听两分支），避免误推 main 导致线上回退。这一步改动 CI 配置需用户/SEO 负责人确认。
-2. **然后**：开一个 `feat → main` 的 PR（已在本地 `git merge-tree` 预演：**可自动合并，0 冲突**，feat 比 main 多 23 个提交、80 文件，含 jev-links 报告目录）。合入 main 后 CI 会自动构建部署一次，部署结果应与本次手动部署等价——但 CI 用 `@latest` OpenNext + Node 22，本地用 1.20.19 + Node 26，且 CI 未加 `--dangerouslyUseUnsupportedNextVersion`；若 CI 因 Next 15.5.29 版本检查失败，需要给 workflow 的 build 步骤补该参数或锁定 OpenNext 版本（需用户确认后再改 workflow）。
+2. **然后**：开一个 `feat → main` 的 PR（已在本地 `git merge-tree` 预演：**可自动合并，0 冲突**，feat 比 main 多 25 个提交、80+ 文件，含 jev-links 报告目录）。合入 main 后 CI 会自动构建部署一次，部署结果应与本次手动部署等价——但 CI 用 `@latest` OpenNext + Node 22，本地用 1.20.19 + Node 26，且 CI 未加 `--dangerouslyUseUnsupportedNextVersion`；若 CI 因 Next 15.5.29 版本检查失败，需要给 workflow 的 build 步骤补该参数或锁定 OpenNext 版本（需用户确认后再改 workflow）。
 3. 在 1、2 完成前，继续按现行方式在 .41 手动构建部署 feat，并把 feat tip 写进变更记录。
 
 不建议：直接把 feat 快进/强推到 main 而不跑一次 CI 验证；或在 main 上 cherry-pick 内链提交（main 缺 blue-ocean 改版，会冲突/丢内容）。
