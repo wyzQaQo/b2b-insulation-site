@@ -1,45 +1,49 @@
 source_url,paragraph,anchor_text,target_url,http_status,applied_time
-https://100thermal.com/,first,insulation panel,https://100thermal.com/products/#vacuum-insulation-panel-vip-25,200,2027-01-01T22:00:00Z
-https://100thermal.com/,second,condensation,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/products/,first,hydrophobic,https://100thermal.com/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/products/,second,data center,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/industries/,first,chilled-water,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/industries/,second,jacket,https://100thermal.com/products/#cryo-valve-jacket-tc-cj20,200,2027-01-01T22:00:00Z
-https://100thermal.com/solutions/,first,data center,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/solutions/,second,condensation,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/about/,first,bio-based,https://100thermal.com/products/#hemp-fiber-board-hf-50,200,2027-01-01T22:00:00Z
-https://100thermal.com/about/,second,aerogel,https://100thermal.com/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/contact/,second,aerogel blanket,https://100thermal.com/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/,first,Vakuumdämmpaneel,https://100thermal.com/de/products/#vacuum-insulation-panel-vip-25,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/,second,LNG,https://100thermal.com/de/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/products/,first,Rechenzentrums,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/products/,second,Rechenzentren,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/industries/,first,Rechenzentrums,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/industries/,second,Hydrophobe,https://100thermal.com/de/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/solutions/,first,Rechenzentren,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/solutions/,second,Taupunktberechnungen,https://100thermal.com/de/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/about/,first,Armaturen,https://100thermal.com/de/products/#cryo-valve-jacket-tc-cj20,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/about/,second,Aerogel,https://100thermal.com/de/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/de/contact/,second,Aerogel-Matte,https://100thermal.com/de/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/,first,data centers,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/,second,GNL,https://100thermal.com/fr/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/products/,first,hydrophobe,https://100thermal.com/fr/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/products/,second,data centers,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/industries/,first,data center,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/industries/,second,vannes,https://100thermal.com/fr/products/#cryo-valve-jacket-tc-cj20,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/solutions/,first,data centers,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/solutions/,second,point de rosée,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/about/,first,matelas,https://100thermal.com/fr/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/about/,second,aérogel,https://100thermal.com/fr/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/fr/contact/,second,matelas aérogel,https://100thermal.com/fr/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/,first,aerogel,https://100thermal.com/nl/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/,second,LNG,https://100thermal.com/nl/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/products/,first,VIP,https://100thermal.com/nl/products/#vacuum-insulation-panel-vip-25,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/products/,second,datacentervloeren,https://100thermal.com/nl/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/industries/,first,LNG,https://100thermal.com/nl/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/industries/,second,afsluiter,https://100thermal.com/nl/products/#cryo-valve-jacket-tc-cj20,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/solutions/,first,datacenters,https://100thermal.com/nl/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/solutions/,second,dauwpuntberekeningen,https://100thermal.com/nl/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/about/,first,afsluiter,https://100thermal.com/nl/products/#cryo-valve-jacket-tc-cj20,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/about/,second,aerogel,https://100thermal.com/nl/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
-https://100thermal.com/nl/contact/,second,aerogeldeken,https://100thermal.com/nl/products/#aerogel-blanket-tc-ag15,200,2027-01-01T22:00:00Z
+https://100thermal.com/,first,insulation panel,https://100thermal.com/products/#vacuum-insulation-panel-vip-25,200,2027-01-02T00:14:00Z
+https://100thermal.com/,second,condensation,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/about/,first,bio-based,https://100thermal.com/products/#hemp-fiber-board-hf-50,200,2027-01-02T00:14:00Z
+https://100thermal.com/about/,second,aerogel,https://100thermal.com/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/contact/,first,aerogel blankets,https://100thermal.com/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/contact/,second,aerogel blanket,https://100thermal.com/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/industries/,first,chilled-water,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/industries/,second,jacket,https://100thermal.com/products/#cryo-valve-jacket-tc-cj20,200,2027-01-02T00:14:00Z
+https://100thermal.com/products/,first,hydrophobic,https://100thermal.com/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/products/,second,data center,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/solutions/,first,data center,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/solutions/,second,condensation,https://100thermal.com/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/,first,Vakuumdämmpaneel,https://100thermal.com/de/products/#vacuum-insulation-panel-vip-25,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/,second,LNG,https://100thermal.com/de/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/about/,first,Armaturen,https://100thermal.com/de/products/#cryo-valve-jacket-tc-cj20,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/about/,second,Aerogel,https://100thermal.com/de/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/contact/,first,Aerogelmatten,https://100thermal.com/de/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/contact/,second,Aerogel-Matte,https://100thermal.com/de/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/industries/,first,Rechenzentrums,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/industries/,second,Hydrophobe,https://100thermal.com/de/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/products/,first,Rechenzentrums,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/products/,second,Rechenzentren,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/solutions/,first,Rechenzentren,https://100thermal.com/de/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/de/solutions/,second,Taupunktberechnungen,https://100thermal.com/de/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/,first,data centers,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/,second,GNL,https://100thermal.com/fr/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/about/,first,matelas,https://100thermal.com/fr/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/about/,second,aérogel,https://100thermal.com/fr/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/contact/,first,matelas aérogel,https://100thermal.com/fr/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/contact/,second,matelas aérogel,https://100thermal.com/fr/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/industries/,first,data center,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/industries/,second,vannes,https://100thermal.com/fr/products/#cryo-valve-jacket-tc-cj20,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/products/,first,hydrophobe,https://100thermal.com/fr/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/products/,second,data centers,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/solutions/,first,data centers,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/fr/solutions/,second,point de rosée,https://100thermal.com/fr/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/,first,aerogel,https://100thermal.com/nl/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/,second,LNG,https://100thermal.com/nl/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/about/,first,afsluiter,https://100thermal.com/nl/products/#cryo-valve-jacket-tc-cj20,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/about/,second,aerogel,https://100thermal.com/nl/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/contact/,first,aerogeldeken,https://100thermal.com/nl/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/contact/,second,aerogeldeken,https://100thermal.com/nl/products/#aerogel-blanket-tc-ag15,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/industries/,first,LNG,https://100thermal.com/nl/products/#cryogel-hydrophobic-blanket-tc-cg10,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/industries/,second,afsluiter,https://100thermal.com/nl/products/#cryo-valve-jacket-tc-cj20,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/products/,first,VIP,https://100thermal.com/nl/products/#vacuum-insulation-panel-vip-25,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/products/,second,datacentervloeren,https://100thermal.com/nl/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/solutions/,first,datacenters,https://100thermal.com/nl/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
+https://100thermal.com/nl/solutions/,second,dauwpuntberekeningen,https://100thermal.com/nl/products/#datacenter-anticondensation-mat-tc-dc12,200,2027-01-02T00:14:00Z
