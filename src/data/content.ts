@@ -962,8 +962,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle1: 'Get your catalog, TDS pack',
         headerTitle2: 'and sample kit within 24 h.',
         headerLede:
-          'Contact our export engineering desk directly via email or WhatsApp, or complete the 3-step RFQ brief below for CIF/DDP pricing.',
-        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'engineering' },
+          'Contact our export engineering desk directly via email or WhatsApp, or complete the 3-step RFQ brief below for CIF/DDP pricing — for aerogel blankets, VIP panels or cryogenic valve jackets.',
+        link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'aerogel blankets' },
         channels: [
           {
             icon: '✉️',
@@ -1643,8 +1643,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle1: 'Katalog, Datenblätter und',
         headerTitle2: 'Musterpaket binnen 24 h.',
         headerLede:
-          'Kontaktieren Sie unseren Direktvertrieb per E-Mail oder WhatsApp oder nutzen Sie das 3-Schritte-Anfrageformular für ein verbindliches CIF-/DDP-Angebot.',
-        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'Direktvertrieb' },
+          'Kontaktieren Sie unseren Direktvertrieb per E-Mail oder WhatsApp oder nutzen Sie das 3-Schritte-Anfrageformular für ein verbindliches CIF-/DDP-Angebot — auch für Aerogelmatten, VIP-Paneele oder Kryogen-Armaturenhauben.',
+        link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'Aerogelmatten' },
         channels: [
           {
             icon: '✉️',
@@ -2324,8 +2324,8 @@ export const DICTIONARY: Record<Locale, SiteDictionary> = {
         headerTitle1: 'Catalogue, fiches techniques',
         headerTitle2: 'et échantillons sous 24 h.',
         headerLede:
-          'Contactez directement notre équipe export par e-mail ou WhatsApp, ou complétez le formulaire RFQ en 3 étapes pour recevoir une offre CIF/DDP.',
-        link: { slug: 'cryo-valve-jacket-tc-cj20', anchor: 'export' },
+          'Contactez directement notre équipe export par e-mail ou WhatsApp, ou complétez le formulaire RFQ en 3 étapes pour recevoir une offre CIF/DDP — matelas aérogel, panneaux VIP ou housses cryogéniques pour vannes.',
+        link: { slug: 'aerogel-blanket-tc-ag15', anchor: 'matelas aérogel' },
         channels: [
           {
             icon: '✉️',
